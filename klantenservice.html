@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#63cf05">
+  <title>Klantenservice | Pellet Baits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <style>
+    .ks-hero { padding: 130px 0 64px; border-bottom: 1px solid var(--line); }
+    .ks-hero-title { font-size: clamp(64px, 10vw, 148px); margin: 0 0 24px; }
+    .ks-hero-title span { color: var(--action); }
+    .ks-hero-sub { max-width: 520px; font-size: 16px; line-height: 1.7; color: var(--ink-2); font-weight: 300; margin-bottom: 32px; }
+    .ks-contact-pills { display: flex; flex-wrap: wrap; gap: 14px; }
+    .ks-pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border: 1.5px solid var(--line-2); border-radius: 100px; font-size: 14px; color: var(--ink-2); transition: all .18s; }
+    .ks-pill:hover { border-color: var(--action); color: var(--action); }
+    .ks-pill svg { flex-shrink: 0; }
+
+    .ks-quick-row { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .ks-quick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .ks-quick-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 24px 18px; text-align: center; cursor: default; transition: border-color .18s; }
+    .ks-quick-card:hover { border-color: var(--action); }
+    .ks-quick-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--deep-green); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; color: var(--action); }
+    .ks-quick-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+    .ks-body { padding: 48px 0 100px; }
+    .ks-grid { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+    .ks-sidebar { position: sticky; top: 190px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    .ks-sidebar-title { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--ink-3); margin-bottom: 18px; }
+    .ks-sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+    .ks-sidebar-link { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 14px; color: var(--ink-2); transition: all .15s; text-decoration: none; }
+    .ks-sidebar-link:hover, .ks-sidebar-link.active { background: var(--action); color: #fff; }
+    .ks-sidebar-num { font-size: 10px; font-weight: 700; opacity: .6; }
+    .ks-sidebar-contact { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .ks-sidebar-contact-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .ks-sidebar-contact-body { font-size: 13px; color: var(--ink-3); line-height: 1.6; margin-bottom: 16px; }
+
+    .ks-block { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+    .ks-block-header { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px; cursor: pointer; user-select: none; background: #fff; transition: background .15s; }
+    .ks-block-header:hover { background: var(--bg-soft); }
+    .ks-block-header-left { display: flex; align-items: center; gap: 16px; }
+    .ks-block-num { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--action); min-width: 28px; }
+    .ks-block-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .ks-block-chevron { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; transition: transform .25s, background .15s; flex-shrink: 0; }
+    .ks-block.is-open .ks-block-chevron { transform: rotate(180deg); background: var(--action); border-color: var(--action); color: #fff; }
+    .ks-block-body { display: none; padding: 0 28px 28px; background: #fff; }
+    .ks-block.is-open .ks-block-body { display: block; }
+    .ks-q { margin-top: 24px; }
+    .ks-q-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .ks-q-body { font-size: 14px; line-height: 1.7; color: var(--ink-2); font-weight: 300; }
+    .ks-q-body + .ks-q { border-top: 1px solid var(--line); padding-top: 24px; }
+    .ks-badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .ks-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); }
+
+    @media (max-width: 900px) {
+      .ks-quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .ks-grid { grid-template-columns: 1fr; }
+      .ks-sidebar { position: static; }
+    }
+    @media (max-width: 500px) { .ks-quick-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body class="template-page">
+
+<!-- PROMO BAR -->
+<div class="pb-promobar" role="complementary">
+  <div class="pb-container pb-promobar-inner">
+    <div class="pb-promo-row">
+      <div class="pb-promo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/></svg><span>Gratis verzending vanaf €60</span></div>
+      <div class="pb-promo-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Voor 16:00 besteld, morgen in huis</span></div>
+      <div class="pb-promo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6"/><path d="M9 13.5L7 21l5-3 5 3-2-7.5"/></svg><span>Officieel Alltech Coppens distributeur</span></div>
+      <div class="pb-promo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 17v3a2 2 0 0 1-2.2 2A19 19 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6.4 6.4l1.3-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 17z"/></svg><span>Advies? Bel op werkdagen 9–17u</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <div class="header-main-row">
+    <div class="pb-container header-inner">
+      <a href="index.html" class="header-logo-wrap"><img src="assets/logo-pelletbaits-dark.png" class="header-logo-img" alt="Pellet Baits" width="180" loading="eager"></a>
+      <form action="#" method="get" role="search" class="pb-search">
+        <span class="pb-search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input type="search" name="q" placeholder="Zoek pellets, boilies, vissoort…" aria-label="Zoeken" autocomplete="off">
+        <button type="submit" class="pb-search-btn">Zoek</button>
+      </form>
+      <div class="header-actions">
+        <div class="header-accent-links">
+          <a href="#" class="header-accent-link">Clinics</a>
+          <a href="#" class="header-accent-link">Zakelijk</a>
+        </div>
+        <button class="header-cart-btn" data-cart-open aria-label="Winkelwagen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+          <span class="header-cart-label">Winkelwagen</span>
+          <span class="cart-count" id="cart-count" data-count="0">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-nav-open" aria-label="Menu openen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="pb-mainnav" aria-label="Hoofdnavigatie">
+    <div class="pb-container pb-mainnav-inner">
+      <a href="index.html" class="pb-mainnav-link">Home</a>
+      <a href="over-ons.html" class="pb-mainnav-link">Over ons</a>
+      <a href="contact.html" class="pb-mainnav-link">Contact</a>
+      <a href="klantenservice.html" class="pb-mainnav-link active" aria-current="page">Klantenservice</a>
+      <span class="pb-mainnav-divider"></span>
+      <a href="shop.html" class="pb-mainnav-link">Karpervissen</a>
+      <a href="shop.html" class="pb-mainnav-link">Meervalvissen</a>
+      <a href="shop.html" class="pb-mainnav-link">Steurvissen</a>
+      <a href="shop.html" class="pb-mainnav-link">Method Feeder</a>
+      <a href="shop.html" class="pb-mainnav-link">Waggler</a>
+      <a href="shop.html" class="pb-mainnav-link">Koi · Vijver</a>
+      <a href="shop.html" class="pb-mainnav-link">Tools &amp; Merch</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+  <section class="ks-hero">
+    <div class="pb-container" data-anim="fade-up">
+      <p class="pb-eyebrow" style="margin-bottom:20px">Hulp &amp; Informatie</p>
+      <h1 class="pb-display ks-hero-title">Klanten<span>service</span></h1>
+      <p class="ks-hero-sub">Vind hier antwoord op de meest gestelde vragen, of neem direct contact op met ons team.</p>
+      <div class="ks-contact-pills">
+        <a href="mailto:info@pelletbaits.nl" class="ks-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          info@pelletbaits.nl
+        </a>
+        <a href="tel:0610487142" class="ks-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 17v3a2 2 0 0 1-2.2 2A19 19 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6.4 6.4l1.3-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 17z"/></svg>
+          06-10487142
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-quick-row">
+    <div class="pb-container">
+      <div class="ks-quick-grid">
+        <div class="ks-quick-card" data-anim="fade-up" data-anim-delay="0">
+          <div class="ks-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div>
+          <p class="ks-quick-title">Bestellen</p>
+        </div>
+        <div class="ks-quick-card" data-anim="fade-up" data-anim-delay="60">
+          <div class="ks-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <p class="ks-quick-title">Prijzen</p>
+        </div>
+        <div class="ks-quick-card" data-anim="fade-up" data-anim-delay="120">
+          <div class="ks-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+          <p class="ks-quick-title">Betaling</p>
+        </div>
+        <div class="ks-quick-card" data-anim="fade-up" data-anim-delay="180">
+          <div class="ks-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/></svg></div>
+          <p class="ks-quick-title">Verzenden</p>
+        </div>
+        <div class="ks-quick-card" data-anim="fade-up" data-anim-delay="240">
+          <div class="ks-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l4 4v7a2 2 0 0 1-2 2h-4"/><polyline points="12 14 12 22"/><polyline points="9 19 12 22 15 19"/></svg></div>
+          <p class="ks-quick-title">Retour</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-body">
+    <div class="pb-container">
+      <div class="ks-grid">
+
+        <aside class="ks-sidebar">
+          <p class="ks-sidebar-title">Categorieën</p>
+          <nav class="ks-sidebar-nav" aria-label="Klantenservice categorieën">
+            <a href="#bestellen" class="ks-sidebar-link active"><span class="ks-sidebar-num">01</span> Bestellen</a>
+            <a href="#prijzen" class="ks-sidebar-link"><span class="ks-sidebar-num">02</span> Prijzen</a>
+            <a href="#betaling" class="ks-sidebar-link"><span class="ks-sidebar-num">03</span> Betaling</a>
+            <a href="#verzenden" class="ks-sidebar-link"><span class="ks-sidebar-num">04</span> Verzenden</a>
+            <a href="#retour" class="ks-sidebar-link"><span class="ks-sidebar-num">05</span> Retourneren</a>
+            <a href="#verpakking" class="ks-sidebar-link"><span class="ks-sidebar-num">06</span> Verpakking</a>
+          </nav>
+          <div class="ks-sidebar-contact">
+            <p class="ks-sidebar-contact-title">Hulp nodig?</p>
+            <p class="ks-sidebar-contact-body">Staat je vraag er niet bij? Stuur ons een bericht — we reageren binnen 1 werkdag.</p>
+            <a href="contact.html" class="pb-btn pb-btn-primary" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px">
+              Stuur een bericht
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </aside>
+
+        <div>
+
+          <!-- 01 BESTELLEN -->
+          <div class="ks-block is-open" id="bestellen">
+            <div class="ks-block-header" role="button" aria-expanded="true" tabindex="0">
+              <div class="ks-block-header-left">
+                <span class="ks-block-num">01</span>
+                <h2 class="ks-block-title">Bestellen</h2>
+              </div>
+              <div class="ks-block-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="ks-block-body">
+              <div class="ks-q">
+                <p class="ks-q-title">Hoe plaats ik een bestelling?</p>
+                <p class="ks-q-body">Voeg producten toe aan je winkelwagen via de productpagina en ga naar afrekenen. Je kunt als gast of met een account bestellen. Na betaling ontvang je een bevestigingsmail.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Kan ik mijn bestelling nog wijzigen?</p>
+                <p class="ks-q-body">Ja, zolang de bestelling nog niet is verwerkt. Neem zo snel mogelijk contact op via <a href="mailto:info@pelletbaits.nl" style="color:var(--action)">info@pelletbaits.nl</a> of <a href="tel:0610487142" style="color:var(--action)">06-10487142</a>. Na het inpakken kunnen we geen wijzigingen meer doorvoeren.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Heb ik een account nodig om te bestellen?</p>
+                <p class="ks-q-body">Nee, je kunt ook als gast bestellen. Een account biedt het voordeel dat je eerdere bestellingen kunt terugzien en adresgegevens worden opgeslagen.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Kan ik ook in bulk of zakelijk bestellen?</p>
+                <p class="ks-q-body">Ja. Voor zakelijke bestellingen (pallet+) en bulk neem je contact op via de website. We geven speciale zakelijke tarieven voor hengelsportverenigingen, viskwekers en winkels.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 PRIJZEN -->
+          <div class="ks-block" id="prijzen">
+            <div class="ks-block-header" role="button" aria-expanded="false" tabindex="0">
+              <div class="ks-block-header-left">
+                <span class="ks-block-num">02</span>
+                <h2 class="ks-block-title">Prijzen</h2>
+              </div>
+              <div class="ks-block-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="ks-block-body">
+              <div class="ks-q">
+                <p class="ks-q-title">Zijn de prijzen inclusief BTW?</p>
+                <p class="ks-q-body">Ja, alle prijzen op onze website zijn inclusief 9% BTW (voedingssupplementen voor vis). Er worden geen verborgen kosten in rekening gebracht.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Wanneer zijn producten in de aanbieding?</p>
+                <p class="ks-q-body">We hebben regelmatig seizoensaanbiedingen en clearance-deals. Meld je aan voor onze nieuwsbrief om als eerste op de hoogte te zijn van kortingen.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Heeft u kortingscodes?</p>
+                <p class="ks-q-body">Ja. Kortingscodes kunnen worden ingevoerd bij het afrekenen. Codes zijn geldig gedurende de vermelde actieperiode en zijn niet combineerbaar, tenzij anders vermeld.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 BETALING -->
+          <div class="ks-block" id="betaling">
+            <div class="ks-block-header" role="button" aria-expanded="false" tabindex="0">
+              <div class="ks-block-header-left">
+                <span class="ks-block-num">03</span>
+                <h2 class="ks-block-title">Betaling</h2>
+              </div>
+              <div class="ks-block-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="ks-block-body">
+              <div class="ks-q">
+                <p class="ks-q-title">Welke betaalmethodes accepteert u?</p>
+                <p class="ks-q-body">We accepteren de volgende betaalmethodes:</p>
+                <div class="ks-badge-row">
+                  <span class="ks-badge" style="color:#cc0066;border-color:#cc0066"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>iDEAL</span>
+                  <span class="ks-badge" style="color:#003087;border-color:#003087"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>PayPal</span>
+                  <span class="ks-badge" style="color:#1a1f71;border-color:#1a1f71"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>Visa</span>
+                  <span class="ks-badge" style="color:#ff5f00;border-color:#ff5f00"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>Mastercard</span>
+                  <span class="ks-badge" style="color:#005498;border-color:#005498"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>Bancontact</span>
+                  <span class="ks-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>Sofort</span>
+                </div>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Is betalen bij Pellet Baits veilig?</p>
+                <p class="ks-q-body">Ja. Alle betalingen verlopen via een beveiligde verbinding (SSL). Wij slaan geen betaalgegevens op — dit wordt volledig beheerd door onze betaalpartner.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 VERZENDEN -->
+          <div class="ks-block" id="verzenden">
+            <div class="ks-block-header" role="button" aria-expanded="false" tabindex="0">
+              <div class="ks-block-header-left">
+                <span class="ks-block-num">04</span>
+                <h2 class="ks-block-title">Verzenden</h2>
+              </div>
+              <div class="ks-block-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="ks-block-body">
+              <div class="ks-q">
+                <p class="ks-q-title">Hoe snel wordt mijn bestelling bezorgd?</p>
+                <p class="ks-q-body">Bij bestellingen voor 16:00 op werkdagen leveren we de volgende werkdag. In de drukke seizoenen (zomer) kan de levertijd oplopen tot 2 werkdagen.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Wat zijn de verzendkosten?</p>
+                <p class="ks-q-body">Verzending kost €4,95. Gratis verzending voor bestellingen vanaf €60,- (Nederland). Voor België en Duitsland gelden andere tarieven — zie het afrekenscherm.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Kan ik mijn pakket volgen?</p>
+                <p class="ks-q-body">Ja. Na verzending ontvang je een track &amp; trace-code per e-mail. Hiermee kun je de status van je pakket realtime volgen via de website van de vervoerder.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Wordt er ook internationaal geleverd?</p>
+                <p class="ks-q-body">We leveren momenteel in Nederland, België en Duitsland. Neem contact op voor andere Europese landen — we kijken graag naar de mogelijkheden.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 RETOUR -->
+          <div class="ks-block" id="retour">
+            <div class="ks-block-header" role="button" aria-expanded="false" tabindex="0">
+              <div class="ks-block-header-left">
+                <span class="ks-block-num">05</span>
+                <h2 class="ks-block-title">Retourneren</h2>
+              </div>
+              <div class="ks-block-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="ks-block-body">
+              <div class="ks-q">
+                <p class="ks-q-title">Binnen welke termijn kan ik retourneren?</p>
+                <p class="ks-q-body">Je hebt 14 dagen na ontvangst om een product te retourneren, mits het ongeopend en onbeschadigd is. Meld de retour eerst via <a href="mailto:info@pelletbaits.nl" style="color:var(--action)">info@pelletbaits.nl</a>.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Wat is het retouradres?</p>
+                <p class="ks-q-body">Stuur retourzendingen naar:<br><strong>Pellet Baits — De Droogmakerij 22D, 1851 PZ Heiloo</strong><br>Vermeld altijd je ordernummer op de verpakking.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Wanneer krijg ik mijn geld terug?</p>
+                <p class="ks-q-body">Na ontvangst en controle van de retour verwerken we de terugbetaling binnen 5 werkdagen via de originele betaalmethode.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 VERPAKKING -->
+          <div class="ks-block" id="verpakking">
+            <div class="ks-block-header" role="button" aria-expanded="false" tabindex="0">
+              <div class="ks-block-header-left">
+                <span class="ks-block-num">06</span>
+                <h2 class="ks-block-title">Verpakking</h2>
+              </div>
+              <div class="ks-block-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="ks-block-body">
+              <div class="ks-q">
+                <p class="ks-q-title">In welke verpakkingen zijn de pellets beschikbaar?</p>
+                <p class="ks-q-body">Onze pellets zijn beschikbaar in de volgende maten:</p>
+                <div class="ks-badge-row">
+                  <span class="ks-badge">1 kg</span>
+                  <span class="ks-badge">5 kg</span>
+                  <span class="ks-badge">15 kg</span>
+                  <span class="ks-badge">20 kg</span>
+                  <span class="ks-badge">25 kg</span>
+                </div>
+                <p class="ks-q-body" style="margin-top:12px">Vloeibare attractants zijn verkrijgbaar in emmers van 700 ml en 2,5 ltr.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Hoe bewaar ik pellets het best?</p>
+                <p class="ks-q-body">Bewaar pellets droog, donker en koel. Ongeopend zijn de pellets minimaal 18 maanden houdbaar. Eenmaal geopend, bewaar ze in een afgesloten emmer of zak en gebruik ze binnen 3 maanden.</p>
+              </div>
+              <div class="ks-q ks-q-body">
+                <p class="ks-q-title">Zijn de verpakkingen milieuvriendelijk?</p>
+                <p class="ks-q-body">Ja, we maken gebruik van gerecycled karton voor de buitenverpakking en werken aan het verminderen van plasticgebruik in onze zakken. We streven naar 100% recyclebare verpakking in 2026.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="pb-container">
+    <div class="pb-footer-grid">
+      <div>
+        <div class="footer-logo-wrap"><a href="index.html"><img src="assets/logo-pelletbaits-white.png" class="footer-logo-img" alt="Pellet Baits" width="260" loading="lazy"></a></div>
+        <p class="footer-desc">Dé specialist in vispellets. Officieel Alltech Coppens distributeur.</p>
+      </div>
+      <div><p class="footer-col-title">Shop</p><ul class="footer-links"><li><a href="shop.html">Alle producten</a></li><li><a href="shop.html">Karpervissen</a></li><li><a href="shop.html">Meervalvissen</a></li><li><a href="shop.html">Steurvissen</a></li><li><a href="shop.html">Method Feeder</a></li></ul></div>
+      <div><p class="footer-col-title">Klantenservice</p><ul class="footer-links"><li><a href="klantenservice.html">Klantenservice</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Algemene Voorwaarden</a></li><li><a href="#">Privacy beleid</a></li></ul></div>
+      <div><p class="footer-col-title">Contact</p><ul class="footer-contact-list"><li class="footer-contact-item"><span class="footer-contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 17v3a2 2 0 0 1-2.2 2A19 19 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6.4 6.4l1.3-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 17z"/></svg></span><a href="tel:0610487142">06-10487142</a></li><li class="footer-contact-item"><span class="footer-contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:info@pelletbaits.nl">info@pelletbaits.nl</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Pellet Baits. Alle rechten voorbehouden.</p><div class="footer-payment-methods"><span class="footer-payment-badge" style="color:#cc0066">iDEAL</span><span class="footer-payment-badge" style="color:#1a1f71">Visa</span><span class="footer-payment-badge" style="color:#ff5f00">MC</span><span class="footer-payment-badge" style="color:#003087">PayPal</span><span class="footer-payment-badge" style="color:#005498">Bancontact</span></div><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Voorwaarden</a></div></div>
+  </div>
+</footer>
+
+<div class="cart-drawer" id="cart-drawer" role="dialog" aria-label="Winkelwagen" aria-hidden="true">
+  <div class="cart-drawer-header"><p class="cart-drawer-title">Winkelwagen</p><button class="cart-close-btn" id="cart-drawer-close">&#x2715;</button></div>
+  <div class="cart-items" id="cart-drawer-items"><div class="cart-empty"><div style="font-size:42px;margin-bottom:14px;opacity:.3">🛒</div><div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--ink)">Je winkelwagen is leeg</div></div></div>
+  <div class="cart-footer"><div class="cart-subtotal"><span class="cart-subtotal-label">Subtotaal</span><span class="cart-subtotal-value">€0,00</span></div><a href="#" class="btn-checkout">Afrekenen</a></div>
+</div>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" role="dialog" aria-label="Menu">
+  <div class="mobile-nav-header"><a href="index.html" class="header-logo-wrap"><img src="assets/logo-pelletbaits-dark.png" class="header-logo-img" alt="Pellet Baits" width="160"></a><button class="cart-close-btn" id="mobile-nav-close">&#x2715;</button></div>
+  <nav class="mobile-nav-links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a><a href="klantenservice.html">Klantenservice</a></nav>
+</div>
+<div class="cart-overlay" id="cart-overlay"></div>
+<a href="https://wa.me/31610487142" target="_blank" rel="noopener" class="wa-btn" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.6.8 5 2.1 7L3 29l6.2-2c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.6-5.5-1.5l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 1 1 16 26.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2s-.9 1.1-1.1 1.3-.4.2-.7 0c-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.4-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.3.4-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.8-1-2.5-.3-.6-.6-.5-.8-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.2.2 2 3.1 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script src="assets/theme.js" defer></script>
+<script>
+(function() {
+  var blocks = document.querySelectorAll('.ks-block');
+  blocks.forEach(function(block) {
+    var header = block.querySelector('.ks-block-header');
+    header.addEventListener('click', function() {
+      var isOpen = block.classList.contains('is-open');
+      blocks.forEach(function(b) {
+        b.classList.remove('is-open');
+        b.querySelector('.ks-block-header').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        block.classList.add('is-open');
+        header.setAttribute('aria-expanded', 'true');
+      }
+    });
+    header.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
+    });
+  });
+  var sidebarLinks = document.querySelectorAll('.ks-sidebar-link');
+  sidebarLinks.forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      sidebarLinks.forEach(function(l) { l.classList.remove('active'); });
+      link.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
